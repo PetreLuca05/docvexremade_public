@@ -12,7 +12,9 @@
       The link in DocVex's case notification emails:
         https://docvex.ro/open.html?case=1909%2F3%2F2020
       It hands the case to the app as docvex://case/<numar> (the app's
-      main/deepLink.ts). If the app has not taken over after ~1.5 s, it
+      main/deepLink.ts). The e-mails without case details link to a page
+      instead: ?to=notificari -> docvex://notificari (Notificări) and
+      ?to=rapoarte -> docvex://rapoarte (Rapoartele mele). If the app has not taken over after ~1.5 s, it
       offers to open it again or to download DocVex. Self-contained (in
       public/, copied as is): GitHub Pages cannot route /open/case/* to it.
     -->
@@ -136,7 +138,49 @@
             return null
           }
         }
+        // ?to=notificari or ?to=rapoarte: a page of the app, not a case
+        var PAGES = {
+          notificari: { ro: 'Notificări', en: 'Notifications' },
+          rapoarte: { ro: 'Rapoartele mele', en: 'My reports' }
+        }
+        function pageFrom() {
+          var to = (new URLSearchParams(location.search).get('to') || '').trim().toLowerCase()
+          return Object.prototype.hasOwnProperty.call(PAGES, to) ? to : null
+        }
         var numar = caseFrom()
+        var page = numar ? null : pageFrom()
+        if (page) {
+          var appPage = 'docvex://' + page
+          $('case').textContent = PAGES[page].ro
+          $('case').hidden = false
+          $('open').href = appPage
+          $('title').textContent = 'Se deschide DocVex la ' + PAGES[page].ro + '…'
+          var leftPage = false
+          window.addEventListener('blur', function () {
+            leftPage = true
+          })
+          document.addEventListener('visibilitychange', function () {
+            if (document.hidden) leftPage = true
+          })
+          window.location.href = appPage
+          setTimeout(function () {
+            $('actions').hidden = false
+            if (leftPage) {
+              $('title').textContent = 'Deschis în DocVex / Opened in DocVex'
+              $('ro').textContent = 'Poți închide această filă.'
+              $('en').textContent = 'You can close this tab.'
+            } else {
+              $('title').textContent = 'Deschide ' + PAGES[page].ro + ' în DocVex'
+              $('ro').textContent =
+                'Dacă DocVex nu s-a deschis, deschide-l de aici sau descarcă aplicația dacă nu este instalată.'
+              $('en').textContent =
+                'Open ' +
+                PAGES[page].en +
+                ' in DocVex. If it did not open, open it here, or download it if it is not installed on this computer.'
+            }
+          }, WAIT_MS)
+          return
+        }
         if (!numar) {
           $('title').textContent = 'Linkul nu are un dosar / No case in this link'
           $('ro').textContent = 'Deschide dosarul din DocVex: Notifications sau Cases.'
