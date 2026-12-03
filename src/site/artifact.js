@@ -742,14 +742,14 @@ var Gavel = { ok: false }
       function planMini() {
         var p = plans[plan()], box = $('.plan-mini')
         box.innerHTML = '<b></b><em></em><span></span><ul></ul>'
-        box.children[0].textContent = p.name; box.children[1].textContent = p.price + ' / lună'; box.children[2].textContent = p.text
+        box.children[0].textContent = p.name; box.children[1].textContent = ''; box.children[2].textContent = p.text
         box.children[3].innerHTML = p.features.map(function (f) { return '<li>' + f + '</li>' }).join('')
         box.hidden = step !== 3
       }
       function review() {
         var g = $('input[name="gender"]:checked').value, d = $('#su-day').value, mo = $('#su-month'), y = $('#su-year').value
         var about = [g, d ? d + ' ' + mo.options[mo.selectedIndex].text + ' ' + y : ''].filter(Boolean).join(' · ') || 'Nespecificat', p = plans[plan()]
-        var rows = [['Contul', $('#su-name').value.trim() + ' · ' + $('#su-email').value.trim()], ['Parola', '•••••••• (' + LEVELS[checkPass($('#su-pass').value).level] + ')'], ['Despre tine', about], ['Plan', p.name + ' · ' + p.price + ' / lună']]
+        var rows = [['Contul', $('#su-name').value.trim() + ' · ' + $('#su-email').value.trim()], ['Parola', '•••••••• (' + LEVELS[checkPass($('#su-pass').value).level] + ')'], ['Despre tine', about], ['Plan', p.name]]
         var dl = $('.review'); dl.textContent = ''
         rows.forEach(function (r, i) {
           var div = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'), b = document.createElement('button')

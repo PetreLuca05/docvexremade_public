@@ -3540,3 +3540,7 @@ button.progress-name:not(:disabled):hover{text-decoration-color:var(--cognac)}
 .btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;transform:none}
 /* 404 */
 .lg-404{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Downloads and prices are hidden for now: remove these rules and the data-hide attributes to show them again. */
+[data-hide]{display:none!important}
+.plan-pick em,.plan-mini em,[data-plan-price]{display:none!important}

@@ -55,6 +55,7 @@ export const PAGES = {
     heading: 'Descarcă DocVex',
     kicker: 'Windows și macOS',
     crumb: 'Descărcare',
+    robots: 'noindex, follow', // hidden for now
   },
   preturi: {
     title: 'Prețuri — DocVex',
@@ -64,6 +65,7 @@ export const PAGES = {
     kicker: 'Prețuri',
     crumb: 'Prețuri',
     type: 'product',
+    robots: 'noindex, follow', // hidden for now
   },
   planuri: {
     title: 'Planuri de viitor — DocVex',
